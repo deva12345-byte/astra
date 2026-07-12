@@ -1,19 +1,20 @@
-# services/register_service.py
-
+import bcrypt
+import hashlib
 from sqlalchemy.orm import Session
-from passlib.context import CryptContext
 
 from models.register import User
 from schemas.register import RegisterSchema
 
-pwd_context = CryptContext(
-    schemes=["bcrypt"],
-    deprecated="auto"
-)
 
-
-def hash_password(password: str):
-    return pwd_context.hash(password)
+def hash_password(password: str) -> str:
+    # Mitigate the 72-byte restriction by pre-hashing with SHA-256
+    sha256_password = hashlib.sha256(password.encode("utf-8")).hexdigest()
+    
+    # Generate secure bcrypt hash natively
+    salt = bcrypt.gensalt()
+    hashed = bcrypt.hashpw(sha256_password.encode("utf-8"), salt)
+    
+    return hashed.decode("utf-8")
 
 
 def register_user(db: Session, user: RegisterSchema):
