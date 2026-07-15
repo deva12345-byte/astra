@@ -8,8 +8,7 @@ import chromadb
 # ==========================
 # MySQL Database
 # ==========================
-
-DATABASE_URL = DATABASE_URL = "mysql+pymysql://root:@localhost:3306/testdb"
+DATABASE_URL = "mysql+pymysql://root:@localhost:3306/testdb"
 
 engine = create_engine(DATABASE_URL)
 
